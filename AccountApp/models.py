@@ -20,7 +20,7 @@ def birth_date_validator(d):
 class Doctor (User):
     license_number = models.CharField(max_length=6, unique=True, validators=[MinLengthValidator(6), MaxLengthValidator(6)])
     phone=models.CharField(max_length=8, validators=[number_validaor])
-    specialities=models.ManyToManyField('AccountAPP.Specialty', related_name='Doctors')
+    specialties=models.ManyToManyField('AccountApp.Specialty', related_name='doctors')
 
 class Patient (User):
     national_id=models.CharField(max_length=8, unique=True, validators=[number_validaor])

@@ -21,15 +21,10 @@ class Appointment(models.Model):
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
 
-    doctor = models.ForeignKey(
-        'AccountApp.Doctor',
-        on_delete=models.CASCADE
-    )
-    patient = models.ForeignKey(
-        'AccountApp.Patient',
-        on_delete=models.CASCADE
-    )
-    appointment_date = models.DateTimeField()
+    doctor = models.ForeignKey('AccountApp.Doctor',on_delete=models.CASCADE,related_name='appointments')
+    patient = models.ForeignKey('AccountApp.Patient',on_delete=models.CASCADE,related_name='appointments')
+    appointment_date = models.DateTimeField(blank=False)
+
     reason = models.TextField()
     prescription = models.FileField(
         upload_to='prescriptions/',
@@ -44,20 +39,20 @@ class Appointment(models.Model):
 
     def clean(self):
         super().clean()
-        if self.appointment_date is None:
+        if not self.appointment_date:
             return
-
-        if self._state.adding:
-            date_changed = True
-        else:
-            old_date = Appointment.objects.get(pk=self.pk).appointment_date
-            date_changed = old_date != self.appointment_date
-
-        if date_changed:
-            try:
-                appointment_date_validator(self.appointment_date)
-            except ValidationError as e:
-                raise ValidationError({'appointment_date': e.messages})
+        # Ne vérifier la date que pour un nouveau rendez-vous
+        # ou si la date d'un rendez-vous existant a été modifiée.
+        date_changed = self._state.adding or not (
+            Appointment.objects.filter(
+                pk=self.pk,
+                appointment_date=self.appointment_date,
+            ).exists()
+        )
+        if date_changed and self.appointment_date <= timezone.now():
+            raise ValidationError(
+                {'appointment_date': "La date doit être postérieure à la date d'aujourd'hui."}
+            )
 
     class Meta:
         ordering = ['appointment_date']
@@ -65,6 +60,7 @@ class Appointment(models.Model):
             models.UniqueConstraint(
                 fields=['doctor', 'appointment_date'],
                 name='unique_doctor_appointment_date',
+                                                                                                                                               
             )
         ]
 

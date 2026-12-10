@@ -21,12 +21,21 @@ class Doctor (User):
     license_number = models.CharField(max_length=6, unique=True, validators=[MinLengthValidator(6), MaxLengthValidator(6)])
     phone=models.CharField(max_length=8, validators=[number_validaor])
     specialties=models.ManyToManyField('AccountApp.Specialty', related_name='doctors')
+    class Meta:
+        verbose_name = "doctor"
+        verbose_name_plural = "Doctors"
 
 class Patient (User):
     national_id=models.CharField(max_length=8, unique=True, validators=[number_validaor])
     phone=models.CharField(max_length=8, validators=[number_validaor])
     birth_date=models.DateField(validators=[birth_date_validator])
+    class Meta:
+        verbose_name = "patient"
+        verbose_name_plural = "Patients"
 
 class Specialty(models.Model):
     name=models.CharField(max_length=50, unique=True)
+
+    def __str__(self):
+        return self.name
     

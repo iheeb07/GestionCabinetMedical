@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #2c7be5;
+            color: white;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f5f8fc;
+        }
+        tbody tr:hover {
+            background-color: #e3edfb;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>License number</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctorList %}
+                <tr>
+                    <td>{{ doctor.username }}</td>
+                    <td>{{ doctor.email|default:"-" }}</td>
+                    <td>{{ doctor.license_number }}</td>
+                    <td>{{ doctor.phone }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">No doctors available.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

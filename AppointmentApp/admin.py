@@ -4,7 +4,7 @@ from .models import Appointment
 
 @admin.action(description='confirmer les rendez-vous')
 def confirmAppointments(modeladmin, request, queryset):
-    queryset.update(status='confirme')
+    queryset.update(status=Appointment.Status.CONFIRMED)
 
 
 @admin.register(Appointment)

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du rendez-vous</title>
+</head>
+<body>
+    <h1>Détails du rendez-vous</h1>
+    <p><label>Motif :</label> {{ rdv.reason }}</p>
+    <p><label>Date :</label> {{ rdv.appointment_date|date:"d/m/Y H:i" }}</p>
+    <p><label>Durée :</label> {{ rdv.duration_minutes }} min</p>
+    <p><label>Statut :</label> {{ rdv.get_status_display }}</p>
+    <p><label>Médecin :</label> <a href="{% url 'doctor_details' rdv.doctor.id %}">{{ rdv.doctor }}</a></p>
+    <p><label>Patient :</label> {{ rdv.patient }}</p>
+    <p>
+        <a href="{% url 'rdv_list' %}">Retour à la liste</a> |
+        <a href="{% url 'delete_rdv' rdv.id %}">Supprimer</a>
+    </p>
+</body>
+</html>

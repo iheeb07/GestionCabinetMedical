@@ -36,22 +36,36 @@
         <thead>
             <tr>
                 <th>Username</th>
+                <th>First name</th>
+                <th>Last name</th>
                 <th>Email</th>
                 <th>License number</th>
                 <th>Phone</th>
+                <th>Specialties</th>
+                <th>Détails</th>
             </tr>
         </thead>
         <tbody>
-            {% for doctor in doctorList %}
+            {% for doctor in doctorsLV %}
                 <tr>
                     <td>{{ doctor.username }}</td>
+                    <td>{{ doctor.first_name|default:"-" }}</td>
+                    <td>{{ doctor.last_name|default:"-" }}</td>
                     <td>{{ doctor.email|default:"-" }}</td>
                     <td>{{ doctor.license_number }}</td>
                     <td>{{ doctor.phone }}</td>
+                    <td>
+                        <ul>
+                            {% for s in doctor.specialties.all %}
+                                <li>{{s.name}}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                    <td> <a href="{% url 'doctor_details' doctor.id %}">Détails</a></td>
                 </tr>
             {% empty %}
                 <tr>
-                    <td colspan="5">No doctors available.</td>
+                    <td colspan="8">No doctors available.</td>
                 </tr>
             {% endfor %}
         </tbody>

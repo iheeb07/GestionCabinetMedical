@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des rendez-vous</title>
+</head>
+<body>
+    <h1>Liste des rendez-vous</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Reason</th>
+                <th>Appointment date</th>
+                <th>Duration</th>
+                <th>Status</th>
+                <th>Details</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rdv in rdvs %}
+                <tr>
+                    <td>{{ rdv.reason }}</td>
+                    <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+                    <td>{{ rdv.duration_minutes }}</td>
+                    <td>{{ rdv.get_status_display }}</td>
+                    <td><a href="{% url 'rdv_details' rdv.id %}">Détails</a></td>
+                    <td><a href="{% url 'delete_rdv' rdv.id %}">delete</a></td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6">Aucun rendez-vous.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -13,8 +13,6 @@ class DoctorAdmin(admin.ModelAdmin):
 
     
 admin.site.register(User)
-class UseerAdmin(admin.ModelAdmin):
-    pass
 admin.site.register(Patient)
 admin.site.register(Doctor, DoctorAdmin)
 admin.site.register(Specialty)
